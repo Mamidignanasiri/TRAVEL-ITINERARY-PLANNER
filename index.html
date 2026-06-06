@@ -1,0 +1,520 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Travel Itinerary Planner</title>
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:'Segoe UI',sans-serif;
+}
+
+body{
+background:#f5f7fa;
+}
+
+header{
+background:#0d6efd;
+color:white;
+padding:20px;
+display:flex;
+justify-content:space-between;
+align-items:center;
+flex-wrap:wrap;
+}
+
+.logo{
+font-size:28px;
+font-weight:bold;
+}
+
+nav a{
+color:white;
+text-decoration:none;
+margin:10px;
+}
+
+.hero{
+height:500px;
+background:url('https://images.unsplash.com/photo-1507525428034-b723cf961d3e')
+center/cover;
+display:flex;
+justify-content:center;
+align-items:center;
+flex-direction:column;
+color:white;
+text-align:center;
+}
+
+.hero h1{
+font-size:60px;
+text-shadow:2px 2px 5px black;
+}
+
+.hero p{
+font-size:22px;
+margin-top:10px;
+}
+
+.btn{
+background:#ff5722;
+padding:12px 25px;
+color:white;
+border:none;
+cursor:pointer;
+margin-top:20px;
+border-radius:5px;
+}
+
+.container{
+width:90%;
+max-width:1200px;
+margin:auto;
+padding:30px 0;
+}
+
+.card{
+background:white;
+padding:20px;
+margin-bottom:20px;
+border-radius:10px;
+box-shadow:0 2px 10px rgba(0,0,0,0.1);
+}
+
+h2{
+margin-bottom:15px;
+color:#0d6efd;
+}
+
+input,select,textarea{
+width:100%;
+padding:10px;
+margin:10px 0;
+border:1px solid #ccc;
+border-radius:5px;
+}
+
+.gallery{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+gap:20px;
+}
+
+.gallery img{
+width:100%;
+height:220px;
+object-fit:cover;
+border-radius:10px;
+}
+
+.weather{
+display:flex;
+justify-content:space-around;
+flex-wrap:wrap;
+text-align:center;
+}
+
+.weather-box{
+background:#e3f2fd;
+padding:20px;
+margin:10px;
+border-radius:10px;
+width:180px;
+}
+
+.summary{
+background:#e8f5e9;
+padding:20px;
+border-radius:10px;
+}
+
+footer{
+background:#222;
+color:white;
+text-align:center;
+padding:20px;
+margin-top:40px;
+}
+
+@media(max-width:768px){
+
+.hero h1{
+font-size:35px;
+}
+
+.weather-box{
+width:100%;
+}
+
+}
+
+</style>
+</head>
+
+<body>
+
+<header>
+
+<div class="logo">
+✈ Travel Planner
+</div>
+
+<nav>
+<a href="#">Home</a>
+<a href="#">Destinations</a>
+<a href="#">Planner</a>
+<a href="#">Contact</a>
+</nav>
+
+</header>
+
+<section class="hero">
+
+<h1>Plan Your Dream Vacation</h1>
+
+<p>Create Smart Travel Itineraries Easily</p>
+
+<button class="btn">
+Explore Destinations
+</button>
+
+</section>
+
+<div class="container">
+
+<!-- Destination Search -->
+
+<div class="card">
+
+<h2>Destination Search</h2>
+
+<input
+type="text"
+id="destination"
+placeholder="Enter Destination">
+
+</div>
+
+<!-- Travel Gallery -->
+
+<div class="card">
+
+<h2>Popular Destinations</h2>
+
+<div class="gallery">
+
+<img src="https://images.unsplash.com/photo-1507525428034-b723cf961d3e">
+
+<img src="https://images.unsplash.com/photo-1488646953014-85cb44e25828">
+
+<img src="https://images.unsplash.com/photo-1527631746610-bca00a040d60">
+
+<img src="https://images.unsplash.com/photo-1500530855697-b586d89ba3ee">
+
+<img src="https://images.unsplash.com/photo-1516483638261-f4dbaf036963">
+
+<img src="https://images.unsplash.com/photo-1476514525535-07fb3b4ae5f1">
+
+</div>
+
+</div>
+
+<!-- Trip Planner -->
+
+<div class="card">
+
+<h2>Trip Planner</h2>
+
+<input type="date" id="startDate">
+
+<input type="date" id="endDate">
+
+<select id="transport">
+
+<option>Flight</option>
+
+<option>Train</option>
+
+<option>Bus</option>
+
+<option>Private Car</option>
+
+</select>
+
+<select id="hotel">
+
+<option>Budget Hotel</option>
+
+<option>3 Star Hotel</option>
+
+<option>4 Star Hotel</option>
+
+<option>5 Star Hotel</option>
+
+<option>Luxury Resort</option>
+
+</select>
+
+</div>
+
+<!-- Day Wise Plan -->
+
+<div class="card">
+
+<h2>Day Wise Itinerary</h2>
+
+<input id="day1" placeholder="Day 1 Activities">
+
+<input id="day2" placeholder="Day 2 Activities">
+
+<input id="day3" placeholder="Day 3 Activities">
+
+<input id="day4" placeholder="Day 4 Activities">
+
+<input id="day5" placeholder="Day 5 Activities">
+
+</div>
+
+<!-- Budget Calculator -->
+
+<div class="card">
+
+<h2>Budget Calculator</h2>
+
+<input
+type="number"
+id="hotelCost"
+placeholder="Hotel Cost">
+
+<input
+type="number"
+id="foodCost"
+placeholder="Food Cost">
+
+<input
+type="number"
+id="travelCost"
+placeholder="Travel Cost">
+
+<button class="btn"
+onclick="calculateBudget()">
+
+Calculate Budget
+
+</button>
+
+<h3 id="budgetResult"></h3>
+
+</div>
+
+<!-- Tourist Attractions -->
+
+<div class="card">
+
+<h2>Tourist Attractions</h2>
+
+<ul>
+
+<li>Taj Mahal</li>
+
+<li>Goa Beaches</li>
+
+<li>Kerala Backwaters</li>
+
+<li>Manali Snow Points</li>
+
+<li>Jaipur Forts</li>
+
+<li>Ooty Hills</li>
+
+<li>Andaman Islands</li>
+
+</ul>
+
+</div>
+
+<!-- Weather -->
+
+<div class="card">
+
+<h2>Weather Forecast (Demo)</h2>
+
+<div class="weather">
+
+<div class="weather-box">
+☀️
+<h3>Mon</h3>
+<p>30°C</p>
+</div>
+
+<div class="weather-box">
+🌤
+<h3>Tue</h3>
+<p>28°C</p>
+</div>
+
+<div class="weather-box">
+🌧
+<h3>Wed</h3>
+<p>25°C</p>
+</div>
+
+<div class="weather-box">
+☁️
+<h3>Thu</h3>
+<p>27°C</p>
+</div>
+
+</div>
+
+</div>
+
+<!-- Notes -->
+
+<div class="card">
+
+<h2>Travel Notes</h2>
+
+<textarea
+id="notes"
+rows="5"
+placeholder="Passport, tickets, packing list...">
+</textarea>
+
+</div>
+
+<!-- Summary -->
+
+<div class="card summary">
+
+<h2>Trip Summary</h2>
+
+<button class="btn"
+onclick="generateSummary()">
+
+Generate Summary
+
+</button>
+
+<div id="summary"></div>
+
+</div>
+
+<!-- Save -->
+
+<div class="card">
+
+<h2>Save Itinerary</h2>
+
+<button class="btn"
+onclick="saveItinerary()">
+
+Save Trip
+
+</button>
+
+</div>
+
+</div>
+
+<footer>
+
+Travel Itinerary Planner Mini Project
+
+</footer>
+
+<script>
+
+function calculateBudget(){
+
+let hotel=
+Number(document.getElementById("hotelCost").value);
+
+let food=
+Number(document.getElementById("foodCost").value);
+
+let travel=
+Number(document.getElementById("travelCost").value);
+
+let total=
+hotel+food+travel;
+
+document.getElementById("budgetResult")
+.innerHTML=
+
+"Estimated Budget: ₹"+total;
+
+}
+
+function generateSummary(){
+
+let destination=
+document.getElementById("destination").value;
+
+let transport=
+document.getElementById("transport").value;
+
+let hotel=
+document.getElementById("hotel").value;
+
+let notes=
+document.getElementById("notes").value;
+
+document.getElementById("summary")
+.innerHTML=
+
+`
+<h3>Destination:</h3> ${destination}
+
+<br><br>
+
+<h3>Transport:</h3> ${transport}
+
+<br><br>
+
+<h3>Hotel:</h3> ${hotel}
+
+<br><br>
+
+<h3>Notes:</h3> ${notes}
+`;
+
+}
+
+function saveItinerary(){
+
+let data={
+
+destination:
+document.getElementById("destination").value,
+
+start:
+document.getElementById("startDate").value,
+
+end:
+document.getElementById("endDate").value,
+
+notes:
+document.getElementById("notes").value
+
+};
+
+localStorage.setItem(
+"trip",
+JSON.stringify(data)
+);
+
+alert("Trip Saved Successfully!");
+
+}
+
+</script>
+
+</body>
+</html>
